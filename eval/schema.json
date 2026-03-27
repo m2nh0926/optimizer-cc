@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "optimizer-cc eval.json",
+  "description": "Evaluation schema for autoimprove (Layer 1) and autorefine (Layer 2)",
+  "type": "object",
+  "required": ["target_name", "target_path", "target_type"],
+  "properties": {
+    "target_name": {
+      "type": "string",
+      "description": "Name of the target (skill name, agent name, etc.)"
+    },
+    "target_path": {
+      "type": "string",
+      "description": "Relative path to the target .md file"
+    },
+    "target_type": {
+      "type": "string",
+      "enum": ["skill", "agent", "document"],
+      "description": "Type of target being evaluated"
+    },
+    "layer1": {
+      "type": "object",
+      "description": "Layer 1 (autoimprove) — binary assertion evaluation",
+      "required": ["pass_threshold", "tests"],
+      "properties": {
+        "pass_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Score percentage to consider Layer 1 passed"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "assertions"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique test identifier"
+              },
+              "description": {
+                "type": "string",
+                "description": "What this test group checks"
+              },
+              "assertions": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Binary assertions (TRUE/FALSE)"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

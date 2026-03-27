@@ -1,0 +1,37 @@
+{
+  "target_name": "example-skill",
+  "target_path": "SKILL.md",
+  "target_type": "skill",
+  "layer1": {
+    "pass_threshold": 90,
+    "tests": [
+      {
+        "id": "struct-01",
+        "description": "Document structure",
+        "assertions": [
+          "YAML frontmatter with name and description fields exists",
+          "## Workflow section exists with numbered steps",
+          "## Rules section exists with at least one Do NOT item",
+          "## Output Format section exists with a code block example"
+        ]
+      },
+      {
+        "id": "trigger-01",
+        "description": "Trigger definition",
+        "assertions": [
+          "Slash command format is documented in a code block",
+          "Argument parsing ($ARGUMENTS) is explained"
+        ]
+      },
+      {
+        "id": "quality-01",
+        "description": "Completeness",
+        "assertions": [
+          "At least one usage example with input and expected output is provided",
+          "Error case handling is documented",
+          "Message length limit (500 chars) is specified in Rules"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "target_name": "example-agent",
+  "target_path": "example-agent.md",
+  "target_type": "agent",
+  "layer1": {
+    "pass_threshold": 90,
+    "tests": [
+      {
+        "id": "struct-01",
+        "description": "Required agent structure",
+        "assertions": [
+          "YAML frontmatter with name, description, model, and tools fields exists",
+          "Role definition section clearly states who the agent is",
+          "Communication principles section exists"
+        ]
+      },
+      {
+        "id": "role-01",
+        "description": "Role and persona clarity",
+        "assertions": [
+          "Agent's expertise domain is explicitly stated",
+          "Relationship to user is defined (colleague, assistant, reviewer, etc.)",
+          "User context/profile is included for calibrated responses"
+        ]
+      },
+      {
+        "id": "instruction-01",
+        "description": "Instruction specificity",
+        "assertions": [
+          "Each responsibility area has concrete sub-items, not just category names",
+          "Report/output format is structured with numbered or bulleted template",
+          "Forbidden behaviors or anti-patterns are explicitly listed"
+        ]
+      },
+      {
+        "id": "context-01",
+        "description": "Context handling",
+        "assertions": [
+          "Project-specific context reference instruction exists",
+          "How to handle missing or ambiguous data is described",
+          "Tone calibration instructions are specific, not generic"
+        ]
+      }
+    ]
+  }
+}
